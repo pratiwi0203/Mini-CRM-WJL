@@ -1,0 +1,1 @@
+<?php require 'config.php';login_required();$pdo->prepare("DELETE FROM leads WHERE lead_id=?")->execute([(int)($_GET['id']??0)]);header('Location:leads.php');exit;

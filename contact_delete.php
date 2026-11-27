@@ -1,0 +1,1 @@
+<?php require 'config.php';login_required();$id=(int)($_GET['id']??0);$s=$pdo->prepare("SELECT COUNT(*) FROM leads WHERE contact_id=?");$s->execute([$id]);if($s->fetchColumn()){exit('Contact masih memiliki lead. Tidak dapat dihapus. <a href="contacts.php">Kembali</a>');}$pdo->prepare("DELETE FROM contacts WHERE contact_id=?")->execute([$id]);header('Location:contacts.php');exit;
